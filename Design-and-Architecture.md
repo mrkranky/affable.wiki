@@ -44,17 +44,30 @@ Let us evaluate each one by one -
 * MongoDB's global write lock tends to become more painful.
 * Writes are more problematic in MongoDB, partly because of the b-tree based storage engine, but more because of the per database write lock.
 
-##### 3. HBase
+##### 3. Cassandra
 **Pros**
-* schema-less. If you have a flexible schema, this is ideal for a document store like MongoDB. But for our usecase the incoming data from API would not be very complex and frequently changing.
-* Flexible query and indexing on multiple fields. No requirement for our current use case.
+* Highly scalable, high performance distributed database designed to handle large amounts of data across many commodity servers.
+* Provides high availability with no single point of failure. 
+* Cassandra's storage engine provides constant-time writes no matter how big your data set grows
+* Writes are fastest because the keys are randomly partitioned, but option to configure consistency for reading and writing.
+* Option to set write durability on/off. If write durability is enabled all writes to a replica node are recorded both in memory and in a commit log on disk before they are acknowledged as a success.
 
 **Cons**
-* MongoDB's global write lock tends to become more painful.
-* Writes are more problematic in MongoDB, partly because of the b-tree based storage engine, but more because of the per database write lock.
+* No support for aggregation, join and searching. (No current use cases)
 
+##### 4. HBase
+**Pros**
+* Highly available writing because of use of write ahead logs for inserts and updates.
+* Highly scalable and can handle very large volumes of data.
+* Very flexible on schema design/no fixed schema.
 
-##### Why I didn't use secondary indexing for ranking?
+**Cons**
+* Writes are little slower in comparison to Cassandra because the hbase row index is sorted.
+* Single point of failure (when only one HMaster is used)
+
+`Based on the above analysis, Cassandra seems to be clear winner for our use case.`
+
+### Why I didn't use secondary indexing for ranking?
 Our use case is write intensive, with ideal updates of around 16k/sec. Secondary indexes are good when writing less and reading more. With so many updates, the writing performance of a database with secondary index would degrade further.
 
 ## Challenges
