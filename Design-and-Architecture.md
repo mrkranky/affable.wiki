@@ -62,8 +62,10 @@ Let us evaluate each one by one -
 * Very flexible on schema design/no fixed schema.
 
 **Cons**
-* Writes are little slower in comparison to Cassandra because the hbase row index is sorted.
+* Unlike Cassandra, not writing simultaneously to log and cache, which makes writing slower.
 * Single point of failure (when only one HMaster is used)
+
+If we look at HDFS and Cassandra from the perspective of the CAP theorem, the former will represent CP and the latter – either AP or CP properties. The presence of consistency in Cassandra’s list can be quite puzzling. But, if needed, your Cassandra specialists may tune the replication factor and data consistency levels for writes and reads. As a result, Cassandra will lose the Availability guarantee, but gain a lot in Consistency. At the same time, there’s no possibility to change the CAP theorem orientation for HDFS.
 
 **`Based on the above analysis, Cassandra seems to be clear winner for our use case.`**
 
