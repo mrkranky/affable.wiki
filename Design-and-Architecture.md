@@ -9,6 +9,24 @@
 * For influencer's dashboard, `affable-dashboard` service is used. In the dashboard, an influencer's `rank`, `information`, `average followers across` and `time series graphs` can be viewed.
 * If the influencer is marked suspicious, he is immediately taken out of ranking and is marked suspicious in the dashboard itself.
 
+## Decisions
+#### Choosing the right database
+
+First decision to be taken, was between `SQL` and `NOSQL`
+
+###### What we need?
+* A database which is very write intensive. SQL databases writes/updates are slower because it finds/writes at the exact index in the B tree.
+* No transactional processing needed.
+* Need high availability, partitioning with tolerable consistency. SQL databases tend to focus more on availability and consistency, instead of partitioning.
+
+On the basis of above requirement, `NOSQL` is the clear winner.
+
+#### Choosing the right NoSQL database
+
+Though there are abundant NoSQL databases out here, I considered 4 databases `MongoDB`, `Cassandra`, `CouchDB`, `HBase` for the purpose of this pipeline.
+Let us evaluate each one by one -
+
+###### 1. CouchDB
 
 ## Challenges
 Challenges -
