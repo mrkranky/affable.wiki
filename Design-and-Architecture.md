@@ -67,6 +67,8 @@ Let us evaluate each one by one -
 
 **`Based on the above analysis, Cassandra seems to be clear winner for our use case.`**
 
+Also, I also experimented with using MapRDB for my use case, as I had read that it has great write performances (better than Cassandra). The reason for it being so much faster, is mainly because it is built on its native MapR-FS platform. This enables it to write data directly to File System, without any latency of any middle hops.
+
 ## Ranking and averaging in the fastest way
 There was a big challenge of calculating rank/averages in realtime and in the fastest way possible. I had two options -
 
@@ -94,5 +96,5 @@ Our use case is write intensive, with ideal updates of around 16k/sec. Secondary
 1. Choosing the right database, so that all the use cases are covered sufficiently
 2. Ranking in Redis as it doesn't provide dense ranking out of the box. Had to implement an algorithm to do this. 
 3. Tweaking producer to produce messages faster in Kafka.
-4. Calculate average in fastest way possible and way to avoid overflow. We can easily overflow if we sum the total number of followers (any time in our logic) to calculate average. I had to come with an algorithm to not sum followers at any point of time.
+4. Calculating average in a way to avoid overflow. We can easily overflow if we sum the total number of followers (any time in our logic) to calculate average. I had to come with an algorithm to not sum followers at any point of time.
 5. All messages were being produced in the same partition. Solved using key partitioner for kafka topic.
