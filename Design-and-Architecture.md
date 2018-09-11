@@ -83,23 +83,16 @@ Redis provides constant access time for influencer's followers, that increased t
 ### Why I didn't use secondary indexing for ranking?
 Our use case is write intensive, with ideal updates of around 16k/sec. Secondary indexes are good when writing less and reading more. With so many updates, the writing performance of a database with secondary index would degrade further.
 
+## Real and time-series analytics - InfluxDB
+* InfluxData includes the open source time-series database InfluxDB. It supports high write loads, large data set storage.
+* InfluxDB also makes it easy to analyze data by providing an easy-to-use SQL-like query language.
+* Retention policies to discard/delete any unwanted data.
+* InfluxDB very well with the TICK stack (Telegraf - for data capturing, Influx - for analytics, Chronograf - for dashboarding, Kapacitor - for alerting).
+
 ## Challenges
-Challenges -
 
-1. Choosing database
-2. ranking in redis
-3. efficiently producing messages in kafka
-4. calculate average in fastest way possible and way to avoid overflow
-5. Influencer-analytics - all messages were being produced in the same partition.
-
-Some very edge cases not covered -
-
-1. consuming from multiple partition, can have race condition while updating ranks. Solution - Use key partitioner, so that a particular userid goes into one particular partition only.
-2. when marking suspicious, there could be race condition between removing the suspicious user from rank vs consuming the record and again update the ranking.
-Solution - Keep checking for every record, if he is suspicious and 
-
-
-Handled cases - 
-
-1. Suspicious user wont be marked suspicious again.
-2. 
+1. Choosing the right database, so that all the use cases are covered sufficiently
+2. Ranking in Redis as it doesn't provide dense ranking out of the box. Had to implement an algorithm to do this. 
+3. Tweaking producer to produce messages faster in Kafka.
+4. Calculate average in fastest way possible and way to avoid overflow. We can easily overflow if we sum the total number of followers (any time in our logic) to calculate average. I had to come with an algorithm to not sum followers at any point of time.
+5. All messages were being produced in the same partition. Solved using key partitioner for kafka topic.
