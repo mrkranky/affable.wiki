@@ -26,7 +26,32 @@ On the basis of above requirement, `NOSQL` is the clear winner.
 Though there are abundant NoSQL databases out here, I considered 4 databases `MongoDB`, `Cassandra`, `CouchDB`, `HBase` for the purpose of this pipeline.
 Let us evaluate each one by one -
 
-###### 1. CouchDB
+##### 1. CouchDB
+**Pros**
+* Simplicity. You can store any JSON data, and each document can have any number of binary attachments.
+* Highly available writes because of eventual consistency.
+
+**Cons**
+* Benchmark suggests that CouchDB takes extra space for overhead, which is a major disadvantage as compare to other database.
+* Though a good feature in CouchDB, for our use case we don't need to use offline replication of CouchDB. CouchDB is designed so that applications can be run at the edge of the network. These applications are available even when internet connectivity fails.
+
+##### 2. MongoDB
+**Pros**
+* schema-less. If you have a flexible schema, this is ideal for a document store like MongoDB. But for our usecase the incoming data from API would not be very complex and frequently changing.
+* Flexible query and indexing on multiple fields. No requirement for our current use case.
+
+**Cons**
+* MongoDB's global write lock tends to become more painful.
+* Writes are more problematic in MongoDB, partly because of the b-tree based storage engine, but more because of the per database write lock.
+
+##### 3. HBase
+**Pros**
+* schema-less. If you have a flexible schema, this is ideal for a document store like MongoDB. But for our usecase the incoming data from API would not be very complex and frequently changing.
+* Flexible query and indexing on multiple fields. No requirement for our current use case.
+
+**Cons**
+* MongoDB's global write lock tends to become more painful.
+* Writes are more problematic in MongoDB, partly because of the b-tree based storage engine, but more because of the per database write lock.
 
 ## Challenges
 Challenges -
