@@ -67,7 +67,9 @@ Let us evaluate each one by one -
 
 **`Based on the above analysis, Cassandra seems to be clear winner for our use case.`**
 
-Also, I also experimented with using MapRDB for my use case, as I had read that it has great write performances (better than Cassandra) [LINK](https://dzone.com/articles/mongodb-investigate-queries-with-explain-and-index). The reason for it being so much faster, is mainly because it is built on its native MapR-FS platform. This enables it to write data directly to File System, without any latency of any middle hops.
+Also, I also experimented with using MapRDB for my use case, as I had read that it has great write performances (better than Cassandra/Hbase) [LINK](https://dzone.com/articles/mongodb-investigate-queries-with-explain-and-index). The reason for it being so much faster, is mainly because it is built on its native MapR-FS platform. This enables it to write data directly to File System, without any latency of any middle hops.
+
+Installed MaprFS sandbox on my MacBook, but due its requirement of 8 GB memory minimum memory, I was facing OutOfMemory Issues.
 
 ## Ranking and averaging in the fastest way
 There was a big challenge of calculating rank/averages in realtime and in the fastest way possible. I had two options -
