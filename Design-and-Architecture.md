@@ -65,7 +65,20 @@ Let us evaluate each one by one -
 * Writes are little slower in comparison to Cassandra because the hbase row index is sorted.
 * Single point of failure (when only one HMaster is used)
 
-`Based on the above analysis, Cassandra seems to be clear winner for our use case.`
+**`Based on the above analysis, Cassandra seems to be clear winner for our use case.`**
+
+## Ranking and averaging in the fastest way
+There was a big challenge of calculating rank/averages in realtime and in the fastest way possible. I had two options -
+
+1. Calculate rank of an influencer on need basis.
+2. Compute running rank of an influencer.
+
+`I chose the second approach and my reasons are -`
+* Calculating and aggregating ranks for every request can quickly becomes a bottleneck for performance.
+* By choosing to calculate running ranks, I can utilize the streaming information and also, serve the results in constant time to the user regardless of the total number of users.
+
+Ranking and averaging is done using Redis. 
+Redis provides constant access time for influencer's followers, that increased the overall complexity of calculating rank/averages.
 
 ### Why I didn't use secondary indexing for ranking?
 Our use case is write intensive, with ideal updates of around 16k/sec. Secondary indexes are good when writing less and reading more. With so many updates, the writing performance of a database with secondary index would degrade further.
