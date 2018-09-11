@@ -2,6 +2,14 @@
 
 ![](https://preview.ibb.co/dCksvU/Screen_Shot_2018_09_11_at_5_53_19_AM.png)
 
+## Design and Flow
+* Node instance `affable-api-producer`, continuously sends request to Mockstagram API and produces records in `influencers` topic. The producer is configured to acknowledge records only after certain interval, so the publishing to topic has less latency.
+* Java consumer instance `DBConsumer`, reads from the `influencers` topic and updates the data in Cassandra. For this exercise, the `influencer` topic has 10 partitions, so 10 `DBConsumer` consumer is the max instances we can have. As Cassandra is updated, the same record is produced into another topic `influencers-analytics`.
+* Java consumer instance `AnalyticsConsumer`, reads from the `influencers-analytics` topic and does other calculations. Redis is used for `ranking` and calculating running `average followers across`, while InfluxDB is used for `aggregations`, `real and time series analytics`.
+* For influencer's dashboard, `affable-dashboard` service is used. In the dashboard, an influencer's `rank`, `information`, `average followers across` and `time series graphs` can be viewed.
+* If the influencer is marked suspicious, he is immediately taken out of ranking and is marked suspicious in the dashboard itself.
+
+
 ## Challenges
 Challenges -
 
