@@ -65,8 +65,6 @@ Let us evaluate each one by one -
 * Unlike Cassandra, not writing simultaneously to log and cache, which makes writing slower.
 * Single point of failure (when only one HMaster is used)
 
-If we look at HDFS and Cassandra from the perspective of the CAP theorem, the former will represent CP and the latter – either AP or CP properties. The presence of consistency in Cassandra’s list can be quite puzzling. But, if needed, your Cassandra specialists may tune the replication factor and data consistency levels for writes and reads. As a result, Cassandra will lose the Availability guarantee, but gain a lot in Consistency. At the same time, there’s no possibility to change the CAP theorem orientation for HDFS.
-
 **`Based on the above analysis, Cassandra seems to be clear winner for our use case.`**
 
 Also, I also experimented with using MapRDB for my use case, as I had read that it has great write performances (better than Cassandra/Hbase) [LINK](https://dzone.com/articles/mongodb-investigate-queries-with-explain-and-index). The reason for it being so much faster, is mainly because it is built on its native MapR-FS platform. This enables it to write data directly to File System, without any latency of any middle hops.
