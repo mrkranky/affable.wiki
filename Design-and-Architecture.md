@@ -53,6 +53,10 @@ Let us evaluate each one by one -
 * MongoDB's global write lock tends to become more painful.
 * Writes are more problematic in MongoDB, partly because of the b-tree based storage engine, but more because of the per database write lock.
 
+
+##### Why I didn't use secondary indexing for ranking?
+Our use case is write intensive, with ideal updates of around 16k/sec. Secondary indexes are good when writing less and reading more. With so many updates, the writing performance of a database with secondary index would degrade further.
+
 ## Challenges
 Challenges -
 
